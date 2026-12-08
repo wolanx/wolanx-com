@@ -30,6 +30,21 @@ service sshd restart
 systemctl restart sshd
 ```
 
+## 不休眠 The system will suspend now!
+
+```shell
+vi /etc/systemd/logind.conf
+
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+
+systemctl restart systemd-logind
+
+systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+systemctl status sleep.target suspend.target
+```
+
 ## autossh 内网穿透
 
 https://www.cnblogs.com/kwongtai/p/6903420.html
